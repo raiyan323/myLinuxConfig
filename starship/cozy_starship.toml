@@ -1,0 +1,127 @@
+# ============================================================
+# RAIYAN // COZY WINTER STARSHIP
+# Warm amber • Coffee brown • Winter night
+# ============================================================
+
+add_newline = false
+
+format = """
+[┌──\\(](bold #D6A15D)[$username](bold #EAC184)[@](bold #B98B59)[$hostname](bold #EAC184)[\\)](bold #D6A15D)-[\\[](bold #D6A15D)[$directory](bold #E8DCC8)[\\]](bold #D6A15D) $git_branch $git_status $python $rust $nodejs $cmd_duration
+[└──](bold #D6A15D) $character"""
+
+# ============================================================
+# USER
+# ============================================================
+
+[username]
+style_user = "bold #EAC184"
+style_root = "bold #C97868"
+format = "$user"
+disabled = false
+show_always = true
+
+# ============================================================
+# HOST
+# ============================================================
+
+[hostname]
+ssh_only = false
+format = "$hostname"
+disabled = false
+style = "bold #D6A15D"
+
+# ============================================================
+# DIRECTORY
+# ============================================================
+
+[directory]
+style = "bold #E8DCC8"
+format = "$path"
+truncate_to_repo = true
+truncation_length = 3
+truncation_symbol = "…/"
+read_only = " 󰌾"
+
+home_symbol = "󰋜 ~"
+
+[directory.substitutions]
+"Documents" = "󰈙 Documents"
+"Downloads" = "󰉍 Downloads"
+"Pictures" = "󰉏 Pictures"
+"Music" = "󰝚 Music"
+"Videos" = "󰕧 Videos"
+".config" = "󰒓 .config"
+"Desktop" = "󰇄 Desktop"
+
+# ============================================================
+# GIT BRANCH
+# ============================================================
+
+[git_branch]
+format = " [$symbol$branch]($style)"
+symbol = "󰘬 "
+style = "bold #91ABC4"
+
+# ============================================================
+# GIT STATUS
+# ============================================================
+
+[git_status]
+format = '([\[$all_status$ahead_behind\]]($style))'
+style = "bold #D5A45F"
+
+conflicted = "!"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕${ahead_count}/${behind_count}"
+untracked = "?"
+modified = "!"
+staged = "+"
+renamed = "»"
+deleted = "✘"
+
+# ============================================================
+# PYTHON
+# ============================================================
+
+[python]
+symbol = "  "
+format = "[$symbol$virtualenv]($style)"
+style = "bold #D5A45F"
+
+# ============================================================
+# RUST
+# ============================================================
+
+[rust]
+symbol = "  "
+format = "[$symbol]($style)"
+style = "bold #C97868"
+
+# ============================================================
+# NODEJS
+# ============================================================
+
+[nodejs]
+symbol = "  "
+format = "[$symbol]($style)"
+style = "bold #A5A77C"
+
+# ============================================================
+# COMMAND DURATION
+# ============================================================
+
+[cmd_duration]
+min_time = 2000
+format = " [󰔟 $duration]($style)"
+style = "bold #D6A15D"
+disabled = false
+
+# ============================================================
+# CHARACTER
+# ============================================================
+
+[character]
+success_symbol = "[\\$](bold #D6A15D)"
+error_symbol = "[\\$](bold #C97868)"
+vimcmd_symbol = "[\\$](bold #91ABC4)"
