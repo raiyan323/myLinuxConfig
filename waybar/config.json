@@ -1,73 +1,89 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 43,
-  "spacing": 6,
-  "modules-left": ["custom/logo", "hyprland/workspaces"],
-  "modules-center": ["clock"],
+  "height": 36,
+  "margin-top": 8,
+  "margin-left": 12,
+  "margin-right": 12,
+  "spacing": 8,
+  "reload_style_on_change": true,
+  "modules-left": [
+    "custom/launcher",
+    "hyprland/workspaces",
+    "hyprland/window"
+  ],
+  "modules-center": [
+    "clock"
+  ],
   "modules-right": [
-    "memory",
-    "cpu",
     "pulseaudio",
     "network",
+    "cpu",
+    "memory",
+    "temperature",
     "battery",
-    "tray"
+    "tray",
+    "custom/power"
   ],
-  "custom/logo": {
-    "format": "󰣇",
-    "tooltip": false,
-    "on-click": "wofi --show drun"
+  "custom/launcher": {
+    "format": "",
+    "on-click": "raix",
+    "tooltip": false
   },
   "hyprland/workspaces": {
     "format": "{icon}",
-    "format-icons": {
-      "1": "1",
-      "2": "2",
-      "3": "3",
-      "4": "4",
-      "5": "5",
-      "6": "6",
-      "7": "7",
-      "8": "8",
-      "9": "9",
-      "active": "󰮯",
-      "urgent": "!"
-    },
-    "disable-scroll": false,
+    "on-click": "activate",
     "all-outputs": true,
-    "sort-by-number": true,
+    "format-icons": {
+      "active": "",
+      "default": ""
+    },
     "persistent-workspaces": {
-      "*": 4
+      "*": 5
     }
+  },
+  "hyprland/window": {
+    "format": "{}",
+    "max-length": 35,
+    "separate-outputs": true
   },
   "clock": {
-    "format": "󰥔  {:%a  %d %b  •  %H:%M}",
-    "tooltip": false
-  },
-  "memory": {
-    "interval": 5,
-    "format": "  {percentage}%",
-    "tooltip-format": "Memory: {used:0.1f} GiB / {total:0.1f} GiB"
+    "format": "  {:%d %b  %H:%M}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "format-alt": "  {:%Y-%m-%d}"
   },
   "cpu": {
-    "interval": 5,
-    "format": "󰍛  {usage}%",
-    "tooltip-format": "CPU Usage: {usage}%"
+    "format": "  {usage}%",
+    "tooltip": true,
+    "interval": 2
   },
-  "pulseaudio": {
-    "format": "{icon}  {volume}%",
-    "format-muted": "󰝟  Muted",
-    "format-bluetooth": "  {volume}%",
-    "scroll-step": 5,
-    "format-icons": {
-      "default": ["", "", ""]
-    }
+  "memory": {
+    "format": "  {}%",
+    "interval": 2
+  },
+  "temperature": {
+    "critical-threshold": 80,
+    "format": " {temperatureC}°C",
+    "format-critical": " {temperatureC}°C"
   },
   "network": {
     "format-wifi": "  {signalStrength}%",
-    "format-ethernet": "󰈀  Ethernet",
-    "format-disconnected": "󰤮  Offline",
-    "tooltip-format": "{ifname}\n{ipaddr}"
+    "format-ethernet": "󰈀  Connected",
+    "format-disconnected": "󰖪  Disconnected",
+    "on-click": "nm-connection-editor"
+  },
+  "pulseaudio": {
+    "format": "{icon}  {volume}%",
+    "format-muted": "󰝟",
+    "format-icons": {
+      "headphone": "",
+      "default": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "on-click": "pavucontrol"
   },
   "battery": {
     "states": {
@@ -75,12 +91,29 @@
       "critical": 15
     },
     "format": "{icon}  {capacity}%",
-    "format-charging": "󰂄  {capacity}%",
-    "format-plugged": "󰚥  {capacity}%",
-    "format-icons": ["", "", "", "", ""]
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰂄 {capacity}%",
+    "format-icons": [
+      "󰂎",
+      "󰁺",
+      "󰁻",
+      "󰁼",
+      "󰁽",
+      "󰁾",
+      "󰁿",
+      "󰂀",
+      "󰂁",
+      "󰂂",
+      "󰁹"
+    ]
   },
   "tray": {
-    "icon-size": 16,
-    "spacing": 8
+    "icon-size": 18,
+    "spacing": 10
+  },
+  "custom/power": {
+    "format": "",
+    "on-click": "wlogout",
+    "tooltip": false
   }
 }
