@@ -1,0 +1,90 @@
+
+# ============================================================
+# RAIYAN // SONOMA
+# macOS inspired • Minimal • Premium
+# ============================================================
+
+add_newline = false
+
+format = """
+[╭─](#6C8EBF) $username$hostname$directory$git_branch$git_status$python$rust$nodejs$cmd_duration
+[╰─](#6C8EBF) $character"""
+
+# USER
+[username]
+style_user = "bold #A6C8F0"
+style_root = "bold #FF7B72"
+format = "[$user](bold #A6C8F0)"
+show_always = true
+
+# HOST
+[hostname]
+ssh_only = false
+format = "[@](#777F8D)[$hostname](bold #C4B5FD) "
+style = "bold #C4B5FD"
+disabled = false
+
+# DIRECTORY
+[directory]
+style = "bold #E5E7EB"
+format = "[in](#777F8D) [$path](bold #E5E7EB) "
+home_symbol = "~"
+truncation_length = 3
+truncate_to_repo = true
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "Documents"
+"Downloads" = "Downloads"
+"Pictures" = "Pictures"
+"Projects" = "Projects"
+
+# GIT BRANCH
+[git_branch]
+symbol = "󰘬 "
+format = "[$symbol$branch](bold #A6C8F0) "
+style = "bold #A6C8F0"
+
+# GIT STATUS
+[git_status]
+format = "[$all_status$ahead_behind](bold #A5CFA8) "
+style = "bold #A5CFA8"
+conflicted = "!"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕${ahead_count}/${behind_count}"
+untracked = "?"
+modified = "!"
+staged = "+"
+renamed = "»"
+deleted = "✘"
+
+# PYTHON
+[python]
+symbol = " "
+format = "[$symbol$virtualenv](bold #E6C18B) "
+style = "bold #E6C18B"
+
+# RUST
+[rust]
+symbol = " "
+format = "[$symbol](bold #D99A82) "
+style = "bold #D99A82"
+
+# NODE
+[nodejs]
+symbol = " "
+format = "[$symbol](bold #A5CFA8) "
+style = "bold #A5CFA8"
+
+# COMMAND TIME
+[cmd_duration]
+min_time = 2000
+format = "[󰔟 $duration](#8B93A3) "
+disabled = false
+
+# PROMPT
+[character]
+success_symbol = "[❯](bold #A6C8F0)"
+error_symbol = "[❯](bold #FF7B72)"
+vimcmd_symbol = "[❮](bold #C4B5FD)"
